@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | IMS Inventory</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fff;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .top-header {
+      background: #fff;
+      border-bottom: 1px solid #285928;
+      padding: 12px 40px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 30px;
+      font-size: 14px;
+    }
+
+    .main-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #fff;
+      border-bottom: 1px solid #f3c1d5;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-text {
+      font-size: 28px;
+      font-weight: 700;
+      color: #285928;
+    }
+
+    .nav-bar {
+      position: sticky;
+      top: 73px;
+      z-index: 999;
+      background: #285928;
+    }
+
+    .nav-bar ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+    }
+
+    .nav-bar a {
+      display: block;
+      padding: 15px 25px;
+      color: #fff;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .nav-bar a:hover, .nav-bar a.active {
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* Hero */
+    .page-hero {
+      background: linear-gradient(135deg, #285928, #3a7a3a);
+      padding: 80px 40px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .page-hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 15px;
+    }
+
+    .page-hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.95;
+    }
+
+    /* Content Sections */
+    .section {
+      padding: 80px 40px;
+    }
+
+    .section.gray {
+      background: #f9f9f9;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      color: #285928;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: #666;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 50px;
+    }
+
+    /* Mission & Vision */
+    .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    .card h3 {
+      font-size: 1.8rem;
+      color: #285928;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+    }
+
+    .card p {
+      color: #555;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    /* Values */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .value-card {
+      background: #fff;
+      padding: 35px;
+      border-radius: 12px;
+      text-align: center;
+      border: 2px solid #e0e0e0;
+      transition: all 0.3s;
+    }
+
+    .value-card:hover {
+      border-color: #285928;
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(40, 89, 40, 0.15);
+    }
+
+    .value-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .value-card h4 {
+      font-size: 1.4rem;
+      color: #285928;
+      margin-bottom: 15px;
+    }
+
+    .value-card p {
+      color: #666;
+      line-height: 1.7;
+    }
+
+    /* Team */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 35px;
+      margin-top: 40px;
+    }
+
+    .team-card {
+      text-align: center;
+    }
+
+    .team-photo {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #285928, #3a7a3a);
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: #fff;
+    }
+
+    .team-card h4 {
+      font-size: 1.3rem;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .team-role {
+      color: #285928;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .team-card p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    /* Stats */
+    .stats-section {
+      background: linear-gradient(135deg, #285928, #3a7a3a);
+      color: #fff;
+      padding: 60px 40px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .stat-item h3 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: #f685a2;
+    }
+
+    .stat-item p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+    }
+
+    /* Footer */
+    .footer {
+      background: #2e2e2e;
+      color: #fff;
+      padding: 50px 40px 25px;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 30px;
+    }
+
+    .footer h3 {
+      color: #f685a2;
+      margin-bottom: 15px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 25px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.7);
+    }
+
+    @media (max-width: 768px) {
+      .two-column {
+        grid-template-columns: 1fr;
+      }
+      .page-hero h1 {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Header -->
+  <div class="top-header">
+    <p>Cookie Policy</p>
+    <p>Track Order</p>
+    <p>🌐 English</p>
+    <p>👤 My Account</p>
+  </div>
+
+  <!-- Main Header -->
+  <header class="main-header">
+    <div class="logo-text">Smart-Inventory</div>
+    <nav style="display: flex; gap: 30px;">
+      <a href="index.html" style="color: #555; text-decoration: none;">Home</a>
+      <a href="products.html" style="color: #555; text-decoration: none;">Products</a>
+      <a href="about.html" style="color: #285928; text-decoration: none; font-weight: 600;">About</a>
+      <a href="contact.html" style="color: #555; text-decoration: none;">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="nav-bar">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html" class="active">About Us</a></li>
+      <li><a href="categories.html">All Categories</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="page-hero">
+    <h1>About Smart-Inventory</h1>
+    <p>Revolutionizing inventory management with intelligent solutions that empower businesses to grow efficiently and sustainably.</p>
+  </section>
+
+  <!-- Story Section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Our Story</h2>
+      <p class="section-subtitle">
+        Founded in 2020, Smart-Inventory emerged from a simple observation: businesses of all sizes struggle with inventory management. 
+        What started as a small project to help local retailers has evolved into a comprehensive inventory management system serving 
+        thousands of businesses across multiple industries.
+      </p>
+      <p style="text-align: center; color: #555; max-width: 800px; margin: 20px auto; font-size: 1.05rem;">
+        Our platform combines cutting-edge technology with user-friendly design, making professional inventory management 
+        accessible to everyone—from small boutiques to large-scale distributors. We believe that efficient inventory 
+        management shouldn't be complicated or expensive.
+      </p>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="section gray">
+    <div class="container">
+      <div class="two-column">
+        <div class="card">
+          <h3><span class="card-icon">🎯</span> Our Mission</h3>
+          <p>
+            To empower businesses with intelligent inventory management solutions that streamline operations, 
+            reduce waste, and drive profitability. We strive to make professional-grade inventory tools accessible 
+            to businesses of all sizes, enabling them to compete effectively in the modern marketplace.
+          </p>
+        </div>
+        <div class="card">
+          <h3><span class="card-icon">🔭</span> Our Vision</h3>
+          <p>
+            To become the world's most trusted inventory management platform, recognized for innovation, 
+            reliability, and exceptional user experience. We envision a future where every business, 
+            regardless of size, has access to intelligent tools that optimize their inventory operations.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Values -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Our Core Values</h2>
+      <p class="section-subtitle">
+        The principles that guide everything we do
+      </p>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">💡</div>
+          <h4>Innovation</h4>
+          <p>We constantly push boundaries, exploring new technologies and methodologies to deliver cutting-edge solutions.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <h4>Integrity</h4>
+          <p>We operate with transparency and honesty, building trust through ethical business practices and reliable service.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">⚡</div>
+          <h4>Excellence</h4>
+          <p>We pursue excellence in every aspect of our work, from product design to customer support and beyond.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🌱</div>
+          <h4>Sustainability</h4>
+          <p>We promote sustainable business practices by helping companies reduce waste and optimize resource utilization.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">👥</div>
+          <h4>Customer Focus</h4>
+          <p>Our customers are at the heart of everything we do. Their success is our success, and we're committed to their growth.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🚀</div>
+          <h4>Agility</h4>
+          <p>We adapt quickly to changing market needs, ensuring our solutions remain relevant and effective in dynamic environments.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <h3>5000+</h3>
+        <p>Active Users</p>
+      </div>
+      <div class="stat-item">
+        <h3>99.9%</h3>
+        <p>Uptime Guarantee</p>
+      </div>
+      <div class="stat-item">
+        <h3>50M+</h3>
+        <p>Products Managed</p>
+      </div>
+      <div class="stat-item">
+        <h3>24/7</h3>
+        <p>Customer Support</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Meet Our Team</h2>
+      <p class="section-subtitle">
+        Passionate professionals dedicated to transforming inventory management
+      </p>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-photo">👨‍💼</div>
+          <h4>Dr. James Anderson</h4>
+          <p class="team-role">Chief Executive Officer</p>
+          <p>15+ years in supply chain management and technology innovation.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-photo">👩‍💻</div>
+          <h4>Sarah Mitchell</h4>
+          <p class="team-role">Chief Technology Officer</p>
+          <p>Former senior engineer at leading tech companies, specializing in scalable systems.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-photo">👨‍🔬</div>
+          <h4>Michael Chen</h4>
+          <p class="team-role">Head of Product</p>
+          <p>Product strategist with expertise in user experience and business analytics.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-photo">👩‍💼</div>
+          <h4>Amanda Precious</h4>
+          <p class="team-role">Lead Developer</p>
+          <p>Full-stack developer passionate about creating intuitive, powerful solutions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div>
+        <h3>IMS Inventory</h3>
+        <p>Smart Inventory. Simple Control.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <p><a href="index.html" style="color: rgba(255,255,255,0.8); text-decoration: none;">Home</a></p>
+        <p><a href="products.html" style="color: rgba(255,255,255,0.8); text-decoration: none;">Products</a></p>
+        <p><a href="about.html" style="color: rgba(255,255,255,0.8); text-decoration: none;">About Us</a></p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>hello@imssmart.com</p>
+        <p>+234 800 000 0000</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 IMS Inventory — Designed with 💖 by Amanda Precious
+    </div>
+  </footer>
+</body>
+</html>

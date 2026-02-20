@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "name": "Pink lips scrub",
+    "currentPrice": 5000,
+    "image": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+    "badge": "Best Seller",
+    "category": "Scrubs",
+    "brand": "Clean & Fair"
+  },
+  {
+    "id": 2,
+    "name": "APRICOT FACE SCRUB",
+    "currentPrice": 14000,
+    "image": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+    "badge": "New",
+    "category": "Scrubs",
+    "brand": "Clean & Fair"
+  },
+  {
+    "id": 3,
+    "name": "Orange Smoothening Scrub",
+    "currentPrice": 15000,
+    "image": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+    "badge": "",
+    "category": "Scrubs",
+    "brand": "Clean & Fair"
+  },
+  {
+    "id": 4,
+    "name": "Orange Smoothening Scrub",
+    "currentPrice": 10000,
+    "oldPrice": 15000,
+    "image": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+    "badge": "Sale",
+    "category": "Scrubs",
+    "brand": "Clean & Fair"
+  },
+  {
+    "id": 5,
+    "name": "Vitamin C Face Serum",
+    "currentPrice": 8500,
+    "oldPrice": 10000,
+    "image": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+    "badge": "New",
+    "category": "Serums",
+    "brand": "Clean & Fair"
+  },
+  {
+    "id": 6,
+    "name": "Face Cleanser",
+    "currentPrice": 7000,
+    "oldPrice": 12000,
+    "image": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+    "badge": "Popular",
+    "category": "Face soap",
+    "brand": "Clean & Fair"
+  },
+  {
+    "id": 7,
+    "name": "Collagen Face Serum",
+    "currentPrice": 9000,
+    "image": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+    "badge": "",
+    "category": "Serums",
+    "brand": "Clean & Fair"
+  }
+]

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Products — Smart-Inventory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header-top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><img src="assets/images/logo.png" alt="logo"> Smart-Inventory</a>
+      <div class="search-bar"><input id="siteSearch" placeholder="Search products, and more..."></div>
+      <div class="header-actions">
+        <a href="wishlist.html" class="icon">♡ <span id="wish-count">0</span></a>
+        <a href="cart.html" class="icon">🛒 <span id="cart-count">0</span></a>
+      </div>
+    </div>
+    <div class="main-nav">
+      <div class="nav-inner container">
+        <a href="categories.html">Categories</a>
+        <a href="index.html">Home</a>
+        <a class="active" href="products.html">Products</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
+        <input id="filterQ" placeholder="Search results..." style="flex:1;padding:10px;border-radius:8px;border:1px solid #eee">
+        <select id="sortSel" style="padding:10px;border-radius:8px;border:1px solid #eee">
+          <option value="">Sort</option>
+          <option value="price-asc">Price low→high</option>
+          <option value="price-desc">Price high→low</option>
+        </select>
+      </div>
+
+      <h2>Products</h2>
+      <div id="productsGrid" class="products-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Contact: contact@smart-inventory.com • +234 9022291388</div>
+      <div>© <span id="year2">2025</span> Smart-Inventory</div>
+    </div>
+  </footer>
+
+  <script>
+    // wire quick search to products page
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const q = new URLSearchParams(location.search).get('q');
+      if(q) document.getElementById('filterQ').value = q;
+      document.getElementById('filterQ').addEventListener('keydown', (e)=>{
+        if(e.key==='Enter'){ location.search = '?q=' + encodeURIComponent(e.target.value); }
+      });
+    });
+  </script>
+
+  <script src="main.js"></script>
+</body>
+</html>

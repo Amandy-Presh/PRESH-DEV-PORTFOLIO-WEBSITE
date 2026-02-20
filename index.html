@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IMS Inventory | Complete System</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fff;
+      color: #333;
+    }
+
+    /* Top Header */
+    .top-header {
+      background: #fff;
+      border-bottom: 1px solid #285928;
+      padding: 12px 40px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 30px;
+      font-size: 14px;
+      position: sticky;
+      top: 0;
+  z-index: 1000;
+    }
+
+    /* Main Header */
+    .main-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #fff;
+      border-bottom: 1px solid #f3c1d5;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+  z-index: 1000;
+    }
+
+    .logo-text {
+      font-size: 28px;
+      font-weight: 700;
+      color: #285928;
+    }
+
+    .search-bar {
+      flex: 1;
+      margin: 0 50px;
+      position: relative;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 12px 45px 12px 20px;
+      border: none;
+      background: #f5f5f5;
+      border-radius: 30px;
+      outline: none;
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #555;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .header-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #555;
+      transition: color 0.3s;
+    }
+
+    .header-btn:hover {
+      color: #285928;
+    }
+
+    .badge {
+      background: #f685a2;
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Nav Bar */
+    .nav-bar {
+      position: sticky;
+      top: 73px;
+      z-index: 999;
+      background: #285928;
+      position: sticky;
+      top: 120;
+  z-index: 1000;
+    }
+
+    .nav-bar ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+    }
+
+    .nav-bar a {
+      display: block;
+      padding: 15px 25px;
+      color: #fff;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .nav-bar a:hover, .nav-bar a.active {
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* Hero */
+    .hero {
+      background: url('./image/hero-product\ 4.jpg') ;
+      padding: 80px 40px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+    }
+
+    .hero-btn {
+      background: #fff;
+      color: #285928;
+      padding: 15px 35px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Filter Bar */
+    .filter-section {
+      background: #f9f9f9;
+      padding: 20px 40px;
+      position: sticky;
+      top: 137px;
+      z-index: 998;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 10px 25px;
+      border: 2px solid #285928;
+      background: #fff;
+      color: #285928;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: #285928;
+      color: #fff;
+    }
+
+    /* Products */
+    .products-section {
+      padding: 50px 40px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      color: #285928;
+      margin-bottom: 40px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .product-card {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 15px;
+      padding: 20px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    }
+
+    .wishlist-btn {
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      background: #fff;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .wishlist-btn:hover {
+      background: #f685a2;
+      color: #fff;
+    }
+
+    .wishlist-btn.active {
+      background: #f685a2;
+      color: #fff;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #f5f5f5;
+    }
+
+    .product-category {
+      color: #888;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 15px 0 5px;
+    }
+
+    .product-card h3 {
+      font-size: 18px;
+      margin: 8px 0;
+      color: #333;
+    }
+
+    .product-desc {
+      color: #666;
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 10px 0;
+      height: 40px;
+      overflow: hidden;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .price {
+      font-size: 22px;
+      font-weight: 700;
+      color: #285928;
+    }
+
+    .compare-price {
+      font-size: 14px;
+      color: #999;
+      text-decoration: line-through;
+    }
+
+    .add-cart-btn {
+      width: 100%;
+      padding: 14px;
+      background: #285928;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .add-cart-btn:hover {
+      background: #1f4a1f;
+    }
+
+    /* Sidebar */
+    .sidebar-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 2000;
+      display: none;
+    }
+
+    .sidebar-overlay.show {
+      display: block;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: -500px;
+      width: 100%;
+      max-width: 450px;
+      height: 100%;
+      background: #fff;
+      box-shadow: -5px 0 20px rgba(0,0,0,0.3);
+      transition: right 0.3s;
+      z-index: 2001;
+      overflow-y: auto;
+    }
+
+    .sidebar.show {
+      right: 0;
+    }
+
+    .sidebar-header {
+      padding: 25px;
+      border-bottom: 1px solid #e0e0e0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 10;
+    }
+
+    .sidebar-header h2 {
+      font-size: 24px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: #666;
+    }
+
+    .sidebar-content {
+      padding: 25px;
+    }
+
+    .cart-item, .wishlist-item {
+      display: flex;
+      gap: 15px;
+      padding: 15px 0;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .cart-item img, .wishlist-item img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .item-details {
+      flex: 1;
+    }
+
+    .item-name {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .item-price {
+      color: #285928;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border: 1px solid #ddd;
+      background: #f5f5f5;
+      border-radius: 5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:hover {
+      background: #e0e0e0;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #e74c3c;
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    .cart-total {
+      padding: 25px;
+      border-top: 2px solid #e0e0e0;
+      position: sticky;
+      bottom: 0;
+      background: #fff;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 18px;
+      background: #285928;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .checkout-btn:hover {
+      background: #1f4a1f;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #999;
+    }
+
+    .empty-state svg {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 20px;
+      opacity: 0.3;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      padding: 25px;
+      border-bottom: 1px solid #e0e0e0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body {
+      padding: 30px;
+    }
+
+    .order-summary {
+      margin-bottom: 25px;
+    }
+
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .payment-methods {
+      margin-top: 20px;
+    }
+
+    .payment-option {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .payment-option:hover {
+      border-color: #285928;
+      background: #f9f9f9;
+    }
+
+    .payment-option input {
+      margin-right: 12px;
+      width: auto;
+    }
+
+    .complete-order-btn {
+      width: 100%;
+      padding: 18px;
+      background: #285928;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 25px;
+    }
+
+    .complete-order-btn:hover {
+      background: #1f4a1f;
+    }
+
+    /* Notification */
+    .notification {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #285928;
+      color: #fff;
+      padding: 18px 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      z-index: 4000;
+      transform: translateY(150px);
+      transition: transform 0.3s;
+    }
+
+    .notification.show {
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .footer {
+      background: #2e2e2e;
+      color: #fff;
+      margin-top: 60px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      padding: 50px 40px;
+    }
+
+    .footer-section h3 {
+      color: #f685a2;
+      margin-bottom: 15px;
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section ul li {
+      margin: 10px 0;
+    }
+
+    .footer-section a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-section a:hover {
+      color: #f685a2;
+    }
+
+    .footer-bottom {
+      background: #1e1e1e;
+      padding: 25px 40px;
+      text-align: center;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .newsletter-input {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .subscribe-btn {
+      width: 100%;
+      padding: 12px;
+      background: #f685a2;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .main-header {
+        flex-wrap: wrap;
+      }
+      .search-bar {
+        order: 3;
+        width: 100%;
+        margin: 15px 0 0 0;
+      }
+      .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Header -->
+  <div class="top-header">
+    <p>Cookie Policy</p>
+    <p>Track Order</p>
+    <p>🌐 English</p>
+    <p>👤 My Account</p>
+  </div>
+
+  <!-- Main Header -->
+  <header class="main-header">
+   
+     <div class="logo-text"><img src="./image/product-logo 2.png" style="height: 79px; width: 100px;"></div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search products...">
+      <span class="search-icon">🔍</span>
+    </div>
+
+    <div class="header-actions">
+      <button class="header-btn" id="wishlistBtn">
+        ❤️ Wishlist <span class="badge" id="wishlistCount">0</span>
+      </button>
+      <button class="header-btn" id="cartBtn">
+        🛒 <span id="cartTotal">₦0</span> <span class="badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="nav-bar">
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="product.html">Products</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="category.html">All Categories</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h2>Smart-Inventory</h2>
+    <p>Manage your products with style and efficiency 💼</p>
+    <button class="hero-btn">Explore Products</button>
+  </section>
+
+  <!-- Filter Section -->
+  <div class="filter-section">
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-category="All">All Products</button>
+      <button class="filter-btn" data-category="Face Creams">Face Creams</button>
+      <button class="filter-btn" data-category="Soaps">Soaps</button>
+    </div>
+  </div>
+
+  <!-- Products -->
+  <section class="products-section">
+    <h2 class="section-title" id="categoryTitle">All Products</h2>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <!-- Cart Sidebar -->
+  <div class="sidebar-overlay" id="cartOverlay"></div>
+  <div class="sidebar" id="cartSidebar">
+    <div class="sidebar-header">
+      <h2>Shopping Cart <span id="cartItemCount">(0)</span></h2>
+      <button class="close-btn" id="closeCart">&times;</button>
+    </div>
+    <div class="sidebar-content" id="cartContent"></div>
+    <div class="cart-total" id="cartFooter" style="display: none;">
+      <div class="total-row">
+        <span>Total:</span>
+        <span id="cartTotalAmount">₦0</span>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Wishlist Sidebar -->
+  <div class="sidebar-overlay" id="wishlistOverlay"></div>
+  <div class="sidebar" id="wishlistSidebar">
+    <div class="sidebar-header">
+      <h2>Wishlist <span id="wishlistItemCount">(0)</span></h2>
+      <button class="close-btn" id="closeWishlist">&times;</button>
+    </div>
+    <div class="sidebar-content" id="wishlistContent"></div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Checkout</h2>
+        <button class="close-btn" id="closeCheckout">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="order-summary" id="orderSummary"></div>
+        
+        <h3>Delivery Information</h3>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="customerName" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="customerEmail" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="customerPhone" required>
+        </div>
+        <div class="form-group">
+          <label>Delivery Address</label>
+          <input type="text" id="customerAddress" required>
+        </div>
+
+        <div class="payment-methods">
+          <h3>Payment Method</h3>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="card" checked>
+            <span>Credit/Debit Card</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="transfer">
+            <span>Bank Transfer</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="delivery">
+            <span>Pay on Delivery</span>
+          </label>
+        </div>
+
+        <button class="complete-order-btn" id="completeOrderBtn">
+          Complete Order - <span id="checkoutTotal">₦0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification -->
+  <div class="notification" id="notification"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-section">
+        <h3>IMS Inventory</h3>
+        <p>Smart Inventory. Simple Control.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Clients</a></li>
+          <li><a href="#">Login</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Contact</h3>
+        <p>hello@imssmart.com</p>
+        <p>+234 800 000 0000</p>
+      </div>
+      <div class="footer-section">
+        <h3>Newsletter</h3>
+        <input type="email" class="newsletter-input" placeholder="Your email">
+        <button class="subscribe-btn">Subscribe</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 IMS Inventory — Designed with 💖 by Amanda Precious
+    </div>
+  </footer>
+
+  <script>
+    const products = [
+      {
+        id: "magic-glow",
+        name: "Magic Glow",
+        category: "Face Creams",
+        price: 3000,
+        image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400",
+        description: "Magic Glow Skin Whitening: Aims to provide a fairer complexion within a few days of use."
+      },
+      {
+        id: "lightening-face-cream",
+        name: "LIGHTENING FACE CREAM",
+        category: "Face Creams",
+        price: 3000,
+        image: "https://images.unsplash.com/photo-1571875257727-256c39da42af?w=400",
+        description: "LIGHTENING FACE CREAM has Anti-Aging Properties."
+      },
+      {
+        id: "half-caste",
+        name: "HALF CASTE",
+        category: "Face Creams",
+        price: 3000,
+        image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400",
+        description: "HALF CASTE FACE CREAM Skin Whitening: Designed to lighten the skin."
+      },
+      {
+        id: "xclusive-whitening",
+        name: "XCLUSIVE WHITENING FACE CREAM",
+        category: "Face Creams",
+        price: 3000,
+        image: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=400",
+        description: "Triple Action Whitening: fades dark spots and blemishes."
+      },
+      {
+        id: "spf",
+        name: "SPF (Sun Protection Factor)",
+        category: "Face Creams",
+        price: 3000,
+        image: "https://images.unsplash.com/photo-1612817288484-6f916006741a?w=400",
+        description: "SPF for clearing wrinkles, fine lines, and hyperpigmentation."
+      },
+      {
+        id: "egg-yolk",
+        name: "Egg Yolk Face Cream",
+        category: "Face Creams",
+        price: 2000,
+        image: "https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?w=400",
+        description: "Egg Yolk Face Cream is a super lightening cream formulated to brighten the skin."
+      },
+      {
+        id: "flawless-face-cream",
+        name: "Flawless Face Cream",
+        category: "Face Creams",
+        price: 100,
+        compare_price: 1000,
+        image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=400",
+        description: "Flawless Face Cream is a premium skincare product designed to nourish and enhance your skin's natural beauty."
+      },
+      {
+        id: "kojic-white",
+        name: "Kojic face soap (white color)",
+        category: "Soaps",
+        price: 7000,
+        image: "./image/kojic-soap.jpg",
+        description: "Kojic soap harnesses the power of rice powder for gentle exfoliation and brightening."
+      },
+      {
+        id: "crystal-fair",
+        name: "Crystal Fair Soap",
+        category: "Soaps",
+        price: 500,
+        image: "https://images.unsplash.com/photo-1600857062241-98e5dba6f1d7?w=400",
+        description: "Crystal Fair Soap is suitable for all skin types and can be used daily."
+      },
+      {
+        id: "snow-white-herbal",
+        name: "Snow White Herbal",
+        category: "Soaps",
+        price: 1000,
+        image: "https://images.unsplash.com/photo-1600857062241-98e5dba6f1d7?w=400",
+        description: "Snow White Herbal Soap combines nature and advanced benefits to remove impurities and fade dark spots."
+      }
+    ];
+
+    let cart = [];
+    let wishlist = [];
+    let currentCategory = 'All';
+
+    function init() {
+      renderProducts();
+      setupEventListeners();
+    }
+
+    function setupEventListeners() {
+      document.getElementById('searchInput').addEventListener('input', handleSearch);
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', handleFilter);
+      });
+
+      document.getElementById('cartBtn').addEventListener('click', () => openSidebar('cart'));
+      document.getElementById('wishlistBtn').addEventListener('click', () => openSidebar('wishlist'));
+      document.getElementById('closeCart').addEventListener('click', () => closeSidebar('cart'));
+      document.getElementById('closeWishlist').addEventListener('click', () => closeSidebar('wishlist'));
+      document.getElementById('cartOverlay').addEventListener('click', () => closeSidebar('cart'));
+      document.getElementById('wishlistOverlay').addEventListener('click', () => closeSidebar('wishlist'));
+
+      document.getElementById('checkoutBtn').addEventListener('click', openCheckout);
+      document.getElementById('closeCheckout').addEventListener('click', closeCheckout);
+      document.getElementById('checkoutModal').addEventListener('click', (e) => {
+        if (e.target.id === 'checkoutModal') closeCheckout();
+      });
+      document.getElementById('completeOrderBtn').addEventListener('click', completeOrder);
+    }
+
+    function renderProducts(filter = 'All', search = '') {
+      const grid = document.getElementById('productGrid');
+      let filtered = products;
+
+      if (filter !== 'All') {
+        filtered = filtered.filter(p => p.category === filter);
+      }
+
+      if (search) {
+        filtered = filtered.filter(p => 
+          p.name.toLowerCase().includes(search.toLowerCase()) ||
+          p.description.toLowerCase().includes(search.toLowerCase())
+        );
+      }
+
+      grid.innerHTML = filtered.map(product => `
+        <div class="product-card">
+          <button class="wishlist-btn ${isInWishlist(product.id) ? 'active' : ''}" onclick="toggleWishlist('${product.id}')">
+            ❤️
+          </button>
+          <img src="${product.image}" alt="${product.name}">
+          <div class="product-category">${product.category}</div>
+          <h3>${product.name}</h3>
+          <div class="product-desc">${product.description}</div>
+          <div class="price-row">
+            <span class="price">₦${product.price.toLocaleString()}</span>
+            ${product.compare_price ? `<span class="compare-price">₦${product.compare_price.toLocaleString()}</span>` : ''}
+          </div>
+          <button class="add-cart-btn" onclick="addToCart('${product.id}')">Add to Cart</button>
+        </div>
+      `).join('');
+    }
+
+    function handleFilter(e) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      e.target.classList.add('active');
+      currentCategory = e.target.dataset.category;
+      document.getElementById('categoryTitle').textContent = currentCategory === 'All' ? 'All Products' : currentCategory;
+      renderProducts(currentCategory, document.getElementById('searchInput').value);
+    }
+
+    function handleSearch(e) {
+      renderProducts(currentCategory, e.target.value);
+    }
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      const existing = cart.find(item => item.id === productId);
+
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({...product, quantity: 1});
+      }
+
+      updateCartDisplay();
+      showNotification('Added to cart! 🛒');
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      updateCartDisplay();
+      renderCart();
+    }
+
+    function updateQuantity(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (item) {
+        item.quantity += delta;
+        if (item.quantity <= 0) {
+          removeFromCart(productId);
+        } else {
+          updateCartDisplay();
+          renderCart();
+        }
+      }
+    }
+
+    function toggleWishlist(productId) {
+      const product = products.find(p => p.id === productId);
+      const index = wishlist.findIndex(item => item.id === productId);
+
+      if (index > -1) {
+        wishlist.splice(index, 1);
+        showNotification('Removed from wishlist');
+      } else {
+        wishlist.push(product);
+        showNotification('Added to wishlist! ❤️');
+      }
+
+      updateWishlistDisplay();
+      renderWishlist();
+      renderProducts(currentCategory, document.getElementById('searchInput').value);
+    }
+
+    function isInWishlist(productId) {
+      return wishlist.some(item => item.id === productId);
+    }
+
+    function updateCartDisplay() {
+      const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cartTotal').textContent = `₦${total.toLocaleString()}`;
+      document.getElementById('cartCount').textContent = count;
+    }
+
+    function updateWishlistDisplay() {
+      document.getElementById('wishlistCount').textContent = wishlist.length;
+    }
+
+    function renderCart() {
+      const content = document.getElementById('cartContent');
+      const footer = document.getElementById('cartFooter');
+      const itemCount = document.getElementById('cartItemCount');
+      const totalAmount = document.getElementById('cartTotalAmount');
+
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      itemCount.textContent = `(${count})`;
+
+      if (cart.length === 0) {
+        content.innerHTML = `
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            <p>Your cart is empty</p>
+          </div>
+        `;
+        footer.style.display = 'none';
+      } else {
+        content.innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}">
+            <div class="item-details">
+              <div class="item-name">${item.name}</div>
+              <div class="item-price">₦${item.price.toLocaleString()}</div>
+              <div class="quantity-controls">
+                <button class="qty-btn" onclick="updateQuantity('${item.id}', -1)">−</button>
+                <span>${item.quantity}</span>
+                <button class="qty-btn" onclick="updateQuantity('${item.id}', 1)">+</button>
+                <button class="remove-btn" onclick="removeFromCart('${item.id}')">🗑️</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        totalAmount.textContent = `₦${total.toLocaleString()}`;
+        footer.style.display = 'block';
+      }
+    }
+
+    function renderWishlist() {
+      const content = document.getElementById('wishlistContent');
+      const itemCount = document.getElementById('wishlistItemCount');
+
+      itemCount.textContent = `(${wishlist.length})`;
+
+      if (wishlist.length === 0) {
+        content.innerHTML = `
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            <p>Your wishlist is empty</p>
+          </div>
+        `;
+      } else {
+        content.innerHTML = wishlist.map(item => `
+          <div class="wishlist-item">
+            <img src="${item.image}" alt="${item.name}">
+            <div class="item-details">
+              <div class="item-name">${item.name}</div>
+              <div class="item-price">₦${item.price.toLocaleString()}</div>
+              <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <button class="qty-btn" onclick="addToCart('${item.id}')" style="width: auto; padding: 8px 15px; background: #285928; color: #fff; border: none; border-radius: 5px; cursor: pointer;">Add to Cart</button>
+                <button class="qty-btn" onclick="toggleWishlist('${item.id}')" style="width: auto; padding: 8px 15px; color: #e74c3c; border: 1px solid #e74c3c; background: #fff; border-radius: 5px; cursor: pointer;">Remove</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function openSidebar(type) {
+      if (type === 'cart') {
+        renderCart();
+        document.getElementById('cartSidebar').classList.add('show');
+        document.getElementById('cartOverlay').classList.add('show');
+      } else {
+        renderWishlist();
+        document.getElementById('wishlistSidebar').classList.add('show');
+        document.getElementById('wishlistOverlay').classList.add('show');
+      }
+    }
+
+    function closeSidebar(type) {
+      if (type === 'cart') {
+        document.getElementById('cartSidebar').classList.remove('show');
+        document.getElementById('cartOverlay').classList.remove('show');
+      } else {
+        document.getElementById('wishlistSidebar').classList.remove('show');
+        document.getElementById('wishlistOverlay').classList.remove('show');
+      }
+    }
+
+    function openCheckout() {
+      if (cart.length === 0) {
+        showNotification('Your cart is empty!');
+        return;
+      }
+
+      const summary = document.getElementById('orderSummary');
+      const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+      summary.innerHTML = `
+        <h3>Order Summary</h3>
+        ${cart.map(item => `
+          <div class="order-item">
+            <span>${item.name} x ${item.quantity}</span>
+            <span>₦${(item.price * item.quantity).toLocaleString()}</span>
+          </div>
+        `).join('')}
+        <div class="order-item" style="border-top: 2px solid #285928; margin-top: 15px; padding-top: 15px; font-weight: 700; font-size: 18px;">
+          <span>Total:</span>
+          <span style="color: #285928;">₦${total.toLocaleString()}</span>
+        </div>
+      `;
+
+      document.getElementById('checkoutTotal').textContent = `₦${total.toLocaleString()}`;
+      document.getElementById('checkoutModal').classList.add('show');
+      closeSidebar('cart');
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkoutModal').classList.remove('show');
+    }
+
+    function completeOrder() {
+      const name = document.getElementById('customerName').value;
+      const email = document.getElementById('customerEmail').value;
+      const phone = document.getElementById('customerPhone').value;
+      const address = document.getElementById('customerAddress').value;
+
+      if (!name || !email || !phone || !address) {
+        showNotification('Please fill all fields!');
+        return;
+      }
+
+      showNotification('Order placed successfully! 🎉');
+      cart = [];
+      updateCartDisplay();
+      closeCheckout();
+
+      document.getElementById('customerName').value = '';
+      document.getElementById('customerEmail').value = '';
+      document.getElementById('customerPhone').value = '';
+      document.getElementById('customerAddress').value = '';
+    }
+
+    function showNotification(message) {
+      const notif = document.getElementById('notification');
+      notif.textContent = message;
+      notif.classList.add('show');
+      setTimeout(() => {
+        notif.classList.remove('show');
+      }, 2500);
+    }
+
+    init();
+  </script>
+</body>
+</html>
